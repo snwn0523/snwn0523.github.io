@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AHB-to-APB Bridge Verification | Seung Won You</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <nav class="navigation">
+            <a href="../index.html" class="logo">Seung Won You</a>
+
+            <div class="nav-links">
+                <a href="../index.html#home">Home</a>
+                <a href="../index.html#projects">Projects</a>
+                <a href="../assets/documents/resume.pdf"
+                   target="_blank">Resume ↗</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container project-detail">
+
+        <a href="../index.html#projects" class="back-link">
+            ← Back to Projects
+        </a>
+
+        <!-- PROJECT HEADER -->
+
+        <div class="project-heading">
+
+            <span class="project-category">
+                DESIGN VERIFICATION · FALL 2026
+            </span>
+
+            <h1>
+                Coverage-Driven Verification of an
+                AHB-to-APB Bridge Using UVM
+            </h1>
+
+            <p class="project-authors">
+                Sogo Bakare, Derek Jones,
+                <strong>Seung Won You</strong>
+            </p>
+
+            <p class="project-meta">
+                SoCET Design Verification Team · Purdue University
+            </p>
+
+            <div class="tech-tags">
+                <span>SystemVerilog</span>
+                <span>UVM</span>
+                <span>AMBA AHB/APB</span>
+                <span>Functional Verification</span>
+                <span>SVA</span>
+                <span>QuestaSim</span>
+            </div>
+
+        </div>
+
+        <!-- PROJECT OVERVIEW -->
+
+        <section class="section">
+
+            <h2>Project Overview &amp; Technical Details</h2>
+
+            <p>
+                Reliable communication between components in a
+                System-on-Chip (SoC) requires accurate transaction
+                translation between different bus protocols.
+                This project focuses on the functional verification
+                of an AHB-to-APB bridge, which connects
+                high-performance system components to
+                lower-bandwidth peripherals.
+            </p>
+
+            <p>
+                A modular, coverage-driven verification environment
+                was developed using SystemVerilog and the Universal
+                Verification Methodology (UVM). The environment
+                integrates protocol-specific agents, a predictor,
+                a scoreboard, protocol assertions, and functional
+                coverage to evaluate transaction correctness and
+                AMBA protocol compliance.
+            </p>
+
+        </section>
+
+        <!-- KEY HIGHLIGHTS -->
+
+        <section class="section">
+
+            <h2>Key Highlights</h2>
+
+            <ul class="highlight-list">
+
+                <li>
+                    <strong>UVM Verification Environment:</strong>
+                    Developed a modular verification architecture
+                    with separate AHB and APB agents, designed
+                    with component reusability in mind.
+                </li>
+
+                <li>
+                    <strong>Reactive APB Agent:</strong>
+                    My primary contribution was developing the
+                    APB-side sequencer, reactive sequence, driver,
+                    and monitor to support configurable read data,
+                    wait states, and error responses.
+                </li>
+
+                <li>
+                    <strong>Automated Transaction Checking:</strong>
+                    Integrated a predictor and scoreboard to
+                    compare expected and observed transactions,
+                    including address, data, transfer direction,
+                    write strobes, and response status.
+                </li>
+
+                <li>
+                    <strong>Directed and Constrained-Random Testing:</strong>
+                    Exercised read and write transactions, burst
+                    transfers, wait states, error responses,
+                    and reset behavior.
+                </li>
+
+                <li>
+                    <strong>Assertion-Based Verification:</strong>
+                    Applied SystemVerilog Assertions (SVA) to
+                    evaluate protocol timing, handshake sequencing,
+                    control-signal stability, and wait-state behavior.
+                </li>
+
+                <li>
+                    <strong>Coverage-Driven Verification:</strong>
+                    Evaluated functional and RTL code coverage
+                    to measure verification progress and identify
+                    remaining coverage gaps.
+                </li>
+
+            </ul>
+
+        </section>
+
+        <!-- VERIFICATION ARCHITECTURE -->
+
+        <section class="section">
+
+            <h2>Verification Architecture</h2>
+
+            <!-- Overall UVM Environment -->
+
+            <figure class="project-figure verification-overview">
+
+                <img src="../assets/images/verification.png"
+                     alt="AHB-to-APB bridge UVM verification architecture">
+
+                <figcaption>
+                    Overall UVM verification environment integrating
+                    AHB and APB agents, a predictor, a scoreboard,
+                    and functional coverage components.
+                </figcaption>
+
+            </figure>
+
+            <!-- AHB and APB Agents -->
+
+            <div class="verification-agent-grid">
+
+                <figure class="project-figure">
+
+                    <img src="../assets/images/verification_ahb.png"
+                         alt="AHB verification agent architecture">
+
+                    <figcaption>
+                        AHB verification agent responsible for
+                        generating, driving, and monitoring
+                        requester-side transactions.
+                    </figcaption>
+
+                </figure>
+
+                <figure class="project-figure">
+
+                    <img src="../assets/images/verification_apb.png"
+                         alt="Reactive APB verification agent architecture">
+
+                    <figcaption>
+                        Reactive APB verification agent supporting
+                        configurable peripheral responses,
+                        wait states, and transaction monitoring.
+                    </figcaption>
+
+                </figure>
+
+            </div>
+
+            <!-- Predictor and Scoreboard -->
+
+            <figure class="project-figure scoreboard-figure">
+
+                <img src="../assets/images/verification_scoreboard.png"
+                     alt="Top-level predictor and scoreboard architecture">
+
+                <figcaption>
+                    Top-level predictor and scoreboard arrangement
+                    for automated comparison of expected and
+                    observed bridge transactions.
+                </figcaption>
+
+            </figure>
+
+        </section>
+
+        <!-- VERIFICATION RESULTS -->
+
+        <section class="section">
+
+            <h2>Verification Results</h2>
+
+            <!-- KEY RESULTS -->
+
+            <div class="results-grid">
+
+                <div class="result-item">
+
+                    <span class="result-label">
+                        Overall Functional Coverage
+                    </span>
+
+                    <span class="result-value">92.06%</span>
+
+                    <p>Defined functional coverage objectives</p>
+
+                </div>
+
+                <div class="result-item">
+
+                    <span class="result-label">
+                        AHB &amp; APB Handshake Coverage
+                    </span>
+
+                    <span class="result-value">100%</span>
+
+                    <p>All defined handshake conditions</p>
+
+                </div>
+
+                <div class="result-item">
+
+                    <span class="result-label">
+                        RTL Statement Coverage
+                    </span>
+
+                    <span class="result-value">100%</span>
+
+                    <p>Executable RTL statements exercised</p>
+
+                </div>
+
+                <div class="result-item">
+
+                    <span class="result-label">
+                        RTL Branch Coverage
+                    </span>
+
+                    <span class="result-value">98.21%</span>
+
+                    <p>RTL control-flow branches exercised</p>
+
+                </div>
+
+            </div>
+
+            <!-- FUNCTIONAL COVERAGE -->
+
+            <div class="results-subsection">
+
+                <h3>Functional Coverage</h3>
+
+                <div class="coverage-chart">
+
+                    <div class="coverage-row">
+
+                        <div class="coverage-label">
+                            <span>AHB Transaction</span>
+                            <strong>78.27%</strong>
+                        </div>
+
+                        <div class="coverage-track">
+                            <div class="coverage-fill"
+                                 style="width: 78.27%;">
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="coverage-row">
+
+                        <div class="coverage-label">
+                            <span>AHB Handshake</span>
+                            <strong>100%</strong>
+                        </div>
+
+                        <div class="coverage-track">
+                            <div class="coverage-fill"
+                                 style="width: 100%;">
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="coverage-row">
+
+                        <div class="coverage-label">
+                            <span>APB Transaction</span>
+                            <strong>90.00%</strong>
+                        </div>
+
+                        <div class="coverage-track">
+                            <div class="coverage-fill"
+                                 style="width: 90%;">
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="coverage-row">
+
+                        <div class="coverage-label">
+                            <span>APB Handshake</span>
+                            <strong>100%</strong>
+                        </div>
+
+                        <div class="coverage-track">
+                            <div class="coverage-fill"
+                                 style="width: 100%;">
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="coverage-row coverage-overall">
+
+                        <div class="coverage-label">
+                            <strong>Overall Functional Coverage</strong>
+                            <strong>92.06%</strong>
+                        </div>
+
+                        <div class="coverage-track">
+                            <div class="coverage-fill"
+                                 style="width: 92.06%;">
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- REGRESSION RESULTS -->
+
+            <div class="results-subsection">
+
+                <h3>Regression Results</h3>
+
+                <div class="table-wrapper">
+
+                    <table class="verification-table">
+
+                        <thead>
+                            <tr>
+                                <th>Verification Metric</th>
+                                <th>Result</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <tr>
+                                <td>Positive UVM Tests</td>
+                                <td>30/30 Passed</td>
+                            </tr>
+
+                            <tr>
+                                <td>Negative Assertion Tests</td>
+                                <td>18/18 Passed</td>
+                            </tr>
+
+                            <tr>
+                                <td>Randomized Seed Runs</td>
+                                <td>10/10 Passed</td>
+                            </tr>
+
+                            <tr>
+                                <td>Constraint Validation</td>
+                                <td>60 Scenarios</td>
+                            </tr>
+
+                            <tr>
+                                <td>Capacity Transactions</td>
+                                <td>64/64 Checked</td>
+                            </tr>
+
+                            <tr>
+                                <td>Capacity Scoreboard Mismatches</td>
+                                <td>0</td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+            <!-- RESULTS DISCUSSION -->
+
+            <p class="result-note">
+                The team-level regression passed all 30 positive
+                UVM tests, 18 negative assertion tests, and
+                10 randomized seed runs. Passing negative assertion
+                tests indicates that the intended protocol violations
+                were successfully detected. The constraint-validation
+                scenarios evaluated stimulus generation separately
+                from DUT-level regression testing.
+            </p>
+
+            <p class="result-note">
+                The bridge also achieved 100% condition and
+                expression coverage, with 67.67% toggle coverage.
+                Remaining coverage gaps include certain AHB burst
+                and write-strobe combinations, APB error responses
+                with wait states, and an unexercised response FIFO
+                condition. These results demonstrate successful
+                verification of the tested scenarios but do not
+                guarantee complete correctness under all
+                operating conditions.
+            </p>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <span>© 2026 Seung Won You</span>
+        <span>Built with HTML &amp; CSS</span>
+    </footer>
+
+</body>
+</html>

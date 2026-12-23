@@ -1,0 +1,329 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Seung Won You — Computer Engineering student at Purdue University.">
+    <title>Seung Won You</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header class="header">
+        <nav class="navigation">
+            <a href="index.html" class="logo">Seung Won You</a>
+
+            <div class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#projects">Projects</a>
+                <a href="assets/documents/resume.pdf">Resume ↗</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container">
+
+        <!-- Profile -->
+        <section id="home" class="profile">
+            <img
+                src="assets/images/profile.jpg"
+                alt="Seung Won You"
+                class="profile-photo"
+            >
+
+            <div class="profile-info">
+                <h1>Seung Won You</h1>
+                <p class="position">Computer Engineering</p>
+                <p class="university">Purdue University</p>
+                <p class="location">West Lafayette, Indiana, USA</p>
+
+                <div class="social-links">
+                    <a href="https://github.com/snwn0523" target="_blank"
+                    rel="noopener noreferrer" title="GitHub" aria-label="GitHub">
+                        <i class="fa-brands fa-github"></i>
+                    </a>
+
+                    <a href="https://www.linkedin.com/in/seungwon-you-5b435a271/"
+                    target="_blank" rel="noopener noreferrer"
+                    title="LinkedIn" aria-label="LinkedIn">
+                        <i class="fa-brands fa-linkedin"></i>
+                    </a>
+
+                    <a href="mailto:swyou523@gmail.com"
+                    title="Email" aria-label="Email">
+                        <i class="fa-solid fa-envelope"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- About -->
+        <section id="about" class="section">
+            <h2>About Me</h2>
+
+            <p>
+                Hi, my name is Seung Won You. I am a senior studying
+                Computer Engineering at Purdue University, with interests
+                in integrated circuit design and semiconductor memory
+                technologies. I enjoy exploring how hardware works at
+                different levels of abstraction, from individual circuits
+                to complex computing systems.
+            </p>
+
+            <p>
+                Throughout my undergraduate studies, I have gained hands-on
+                experience across the digital IC design flow, from RTL design
+                and functional verification to logic synthesis and physical
+                implementation. My work spans ASIC design, processor
+                architecture, SoC verification, EDA flow automation,
+                and memory controller design.
+            </p>
+        </section>
+
+        <!-- Education -->
+        <section id="education" class="section">
+            <h2>Education</h2>
+
+            <div class="organization">
+                <div class="organization-icon">
+                    <svg viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="1.5"
+                        stroke-linecap="round" stroke-linejoin="round"
+                        aria-hidden="true">
+                        <path d="M2 10l10-5 10 5-10 5-10-5z"/>
+                        <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+                        <path d="M22 10v6"/>
+                    </svg>
+                </div>
+
+                <div class="organization-content">
+                    <div class="organization-heading">
+                        <h3>Purdue University</h3>
+                        <span class="date">Expected May 2027</span>
+                    </div>
+
+                    <p>B.S. in Computer Engineering</p>
+
+                    <p class="muted">
+                        Concentrations: Computer Systems,
+                        Microelectronics &amp; Semiconductors
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience -->
+        <section id="experience" class="section">
+            <h2>Experience</h2>
+
+            <div class="organization">
+                <div class="organization-icon">
+                    <svg viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="1.5"
+                        stroke-linecap="round" stroke-linejoin="round"
+                        aria-hidden="true">
+                        <rect x="5" y="5" width="14" height="14" rx="2"/>
+                        <rect x="9" y="9" width="6" height="6"/>
+                        <path d="M9 2v3 M15 2v3 M9 19v3 M15 19v3
+                                M2 9h3 M2 15h3 M19 9h3 M19 15h3"/>
+                    </svg>
+                </div>
+
+                <div class="organization-content">
+                    <div class="organization-heading">
+                        <h3>SoCET</h3>
+                        <span class="date">Aug 2025 – Present</span>
+                    </div>
+
+                    <p class="muted">
+                        System-on-Chip Extension Technologies at Purdue University
+                    </p>
+
+                    <div class="timeline">
+
+                        <div class="timeline-item">
+                            <div class="organization-heading">
+                                <h4>Design Verification Team</h4>
+                                <span class="date">
+                                    Aug 2026 – Present
+                                </span>
+                            </div>
+
+                            <p>
+                                Coverage-driven functional verification
+                                of digital hardware using SystemVerilog
+                                and UVM.
+                            </p>
+                        </div>
+
+                        <div class="timeline-item">
+                            <div class="organization-heading">
+                                <h4>Design Flow Team</h4>
+                                <span class="date">
+                                    Aug 2025 – May 2026
+                                </span>
+                            </div>
+
+                            <p>
+                                Digital ASIC design, physical design,
+                                and RTL-to-GDSII flow automation.
+                            </p>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Selected Projects -->
+        <section id="projects" class="section">
+            <h2>Selected Projects</h2>
+
+            <p class="section-description">
+                Selected work in memory systems, computer architecture,
+                and digital hardware design.
+            </p>
+
+            <div class="project-grid">
+
+                <!-- HBM3 -->
+                <a href="projects/hbm3.html" class="project-card">
+
+                    <div class="project-image">
+                        <img
+                            src="assets/images/hbm3.png"
+                            alt="HBM3 memory architecture"
+                            loading="lazy"
+                        >
+                    </div>
+
+                    <div class="project-content">
+                        <span class="project-category">
+                            MEMORY SYSTEMS · 2026
+                        </span>
+
+                        <h3>
+                            Co-Designing Weight Layout and HBM3
+                            Control for LLM Decode
+                        </h3>
+
+                        <p>
+                            Custom weight packing, RTL controller design,
+                            and closed-loop simulation.
+                        </p>
+
+                        <span class="project-link">
+                            View Project <span>↗</span>
+                        </span>
+                    </div>
+                </a>
+
+                <!-- RISC-V -->
+                <a href="projects/riscv.html" class="project-card">
+
+                    <div class="project-image">
+                        <img
+                            src="assets/images/riscv.png"
+                            alt="Dual-core RISC-V processor"
+                            loading="lazy"
+                        >
+                    </div>
+
+                    <div class="project-content">
+                        <span class="project-category">
+                            COMPUTER ARCHITECTURE · 2026
+                        </span>
+
+                        <h3>Dual-Core RISC-V Processor</h3>
+
+                        <p>
+                            Pipelined processor, cache hierarchy,
+                            MSI coherence, and atomic synchronization.
+                        </p>
+
+                        <span class="project-link">
+                            View Project <span>↗</span>
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Verification -->
+                <a href="projects/verification.html" class="project-card">
+
+                    <div class="project-image">
+                        <img
+                            src="assets/images/verification.png"
+                            alt="AHB-to-APB bridge verification"
+                            loading="lazy"
+                        >
+                    </div>
+
+                    <div class="project-content">
+                        <span class="project-category">
+                            DESIGN VERIFICATION · 2026
+                        </span>
+
+                        <h3>AHB-to-APB Bridge Verification</h3>
+
+                        <p>
+                            SystemVerilog UVM verification achieving
+                            92.06% overall functional coverage.
+                        </p>
+
+                        <span class="project-link">
+                            View Project <span>↗</span>
+                        </span>
+                    </div>
+                </a>
+
+                <!-- ASIC Design -->
+<a href="projects/asic.html" class="project-card">
+
+    <div class="project-image">
+
+        <img src="assets/images/asic.png"
+             alt="Configurable FreePDK45 ASIC design flow"
+             loading="lazy">
+
+    </div>
+
+    <div class="project-content">
+
+        <span class="project-category">
+            ASIC DESIGN · 2026
+        </span>
+
+        <h3>
+            A Configurable ASIC Design Flow Using FreePDK45
+        </h3>
+
+        <p>
+            Python and Makefile automation, logic synthesis,
+            physical placement, and pre-route PPA analysis.
+        </p>
+
+        <span class="project-link">
+            View Project <span>↗</span>
+        </span>
+
+    </div>
+
+</a>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>© 2026 Seung Won You</p>
+        <p>Built with HTML &amp; CSS</p>
+    </footer>
+
+</body>
+</html>

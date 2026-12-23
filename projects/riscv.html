@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dual-Core RISC-V Processor | Seung Won You</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <nav class="navigation">
+            <a href="../index.html" class="logo">Seung Won You</a>
+
+            <div class="nav-links">
+                <a href="../index.html#home">Home</a>
+                <a href="../index.html#projects">Projects</a>
+                <a href="../assets/documents/resume.pdf"
+                   target="_blank">Resume ↗</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container project-detail">
+
+        <a href="../index.html#projects" class="back-link">
+            ← Back to Projects
+        </a>
+
+        <!-- PROJECT HEADER -->
+
+        <div class="project-heading">
+
+            <span class="project-category">
+                COMPUTER ARCHITECTURE · FALL 2026
+            </span>
+
+            <h1>Dual-Core RISC-V Processor</h1>
+
+            <p class="project-authors">
+                <strong>Seung Won You</strong>, Sean Lee
+            </p>
+
+            <p class="project-meta">
+                Computer Design and Prototyping (ECE 437)
+                · Purdue University
+            </p>
+
+            <div class="tech-tags">
+                <span>SystemVerilog</span>
+                <span>RISC-V</span>
+                <span>Computer Architecture</span>
+                <span>Cache Coherence</span>
+                <span>QuestaSim</span>
+                <span>Vivado</span>
+            </div>
+
+        </div>
+
+        <!-- PROJECT OVERVIEW -->
+
+        <section class="section">
+
+            <h2>Project Overview &amp; Technical Details</h2>
+
+            <p>
+                This project explores the design and performance
+                of RISC-V processor architectures, progressing
+                from a single-cycle processor to a five-stage
+                pipelined processor and ultimately a dual-core
+                system with private instruction and data caches.
+            </p>
+
+            <p>
+                The dual-core architecture integrates a shared
+                memory controller, MSI cache coherence, and
+                LR/SC atomic synchronization to support
+                parallel execution. Architectural performance
+                was evaluated using sequential and parallel
+                merge sort workloads across four memory
+                latency configurations.
+            </p>
+
+        </section>
+
+        <!-- KEY HIGHLIGHTS -->
+
+        <section class="section">
+
+            <h2>Key Highlights</h2>
+
+            <ul class="highlight-list">
+
+                <li>
+                    <strong>Five-Stage Pipeline:</strong>
+                    Designed a pipelined RISC-V processor
+                    with data forwarding and hazard detection
+                    to support correct instruction execution.
+                </li>
+
+                <li>
+                    <strong>Instruction Cache:</strong>
+                    Implemented a 16-line direct-mapped
+                    instruction cache with miss handling
+                    and memory request control.
+                </li>
+
+                <li>
+                    <strong>Data Cache:</strong>
+                    Integrated two-way set-associative
+                    write-back data caches with LRU
+                    replacement and coherence support.
+                </li>
+
+                <li>
+                    <strong>MSI Cache Coherence:</strong>
+                    Implemented a shared bus controller
+                    with round-robin arbitration, snoop
+                    transactions, and cache-to-cache
+                    data transfer support.
+                </li>
+
+                <li>
+                    <strong>Atomic Synchronization:</strong>
+                    Implemented LR/SC instruction support
+                    to enable atomic memory operations
+                    and synchronization between cores.
+                </li>
+
+                <li>
+                    <strong>Performance Evaluation:</strong>
+                    Compared processor architectures using
+                    RTL simulation, FPGA timing analysis,
+                    CPI, estimated execution time,
+                    and hardware resource utilization.
+                </li>
+
+            </ul>
+
+        </section>
+
+        <!-- SYSTEM ARCHITECTURE -->
+
+        <section class="section">
+
+            <h2>Processor Architecture</h2>
+
+            <!-- Multi-Core System -->
+
+            <figure class="project-figure multicore-figure">
+
+                <img src="../assets/images/riscv_multicore.png"
+                     alt="Dual-core RISC-V system architecture">
+
+                <figcaption>
+                    Dual-core processor architecture with private
+                    instruction and data caches, a shared memory
+                    controller, and MSI cache coherence.
+                </figcaption>
+
+            </figure>
+
+            <!-- Five-Stage Pipeline -->
+
+            <figure class="project-figure">
+
+                <img src="../assets/images/riscv.png"
+                     alt="Five-stage RISC-V pipeline with LR/SC support">
+
+                <figcaption>
+                    Five-stage RISC-V processor datapath
+                    with LR/SC atomic instruction support.
+                </figcaption>
+
+            </figure>
+
+            <!-- Cache and Bus Controller -->
+
+            <div class="architecture-grid">
+
+                <figure class="project-figure">
+
+                    <img src="../assets/images/riscv_icache.png"
+                         alt="Direct-mapped instruction cache architecture">
+
+                    <figcaption>
+                        16-line direct-mapped instruction cache
+                        with cache access logic and miss-handling FSM.
+                    </figcaption>
+
+                </figure>
+
+                <figure class="project-figure">
+
+                    <img src="../assets/images/riscv_bus_fsm.png"
+                         alt="MSI bus controller state transition diagram">
+
+                    <figcaption>
+                        Bus controller FSM supporting round-robin
+                        arbitration, MSI snooping, and data transfer.
+                    </figcaption>
+
+                </figure>
+
+            </div>
+
+        </section>
+
+        <!-- EXPERIMENTAL RESULTS -->
+
+        <section class="section">
+
+            <h2>Experimental Results</h2>
+
+<div class="results-grid">
+
+    <div class="result-item">
+        <span class="result-label">
+            Cache Performance · 6-Cycle Latency
+        </span>
+        <span class="result-value">66%</span>
+        <p>Estimated execution time reduction with caching</p>
+    </div>
+
+    <div class="result-item">
+        <span class="result-label">
+            Parallel Speedup · 0-Cycle Latency
+        </span>
+        <span class="result-value">1.48×</span>
+        <p>Maximum parallel speedup</p>
+    </div>
+
+    <div class="result-item">
+        <span class="result-label">
+            Cache Impact on CPI · 6-Cycle Latency
+        </span>
+        <span class="result-value">6.137 → 1.969</span>
+        <p>Uncached vs. cached pipeline</p>
+    </div>
+
+    <div class="result-item">
+        <span class="result-label">
+            Parallel Execution Time · 6-Cycle Latency
+        </span>
+        <span class="result-value">177.13 → 128.56</span>
+        <p>Single-thread vs. dual-thread (µs)</p>
+    </div>
+
+</div>
+
+            <p class="result-note">
+                Performance was evaluated using RTL simulation
+                cycle counts and clock frequencies derived from
+                Vivado timing analysis across memory latencies
+                of 0, 2, 6, and 10 cycles. Caching reduced
+                estimated execution time by approximately 66%
+                compared with the uncached pipelined processor
+                at six-cycle memory latency. The CPI and execution
+                time comparisons shown above also correspond
+                to six-cycle memory latency. Parallel speedup
+                was measured against single-thread execution
+                on the same dual-core architecture, with a
+                maximum speedup of 1.48× at zero-cycle memory
+                latency. The cached and multicore designs did
+                not meet the original 100 MHz timing target.
+            </p>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <span>© 2026 Seung Won You</span>
+        <span>Built with HTML &amp; CSS</span>
+    </footer>
+
+</body>
+</html>

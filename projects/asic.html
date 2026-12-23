@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configurable ASIC Design Flow | Seung Won You</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <nav class="navigation">
+
+            <a href="../index.html" class="logo">Seung Won You</a>
+
+            <div class="nav-links">
+                <a href="../index.html#home">Home</a>
+                <a href="../index.html#projects">Projects</a>
+                <a href="../assets/documents/resume.pdf"
+                   target="_blank">Resume ↗</a>
+            </div>
+
+        </nav>
+    </header>
+
+    <main class="container project-detail">
+
+        <a href="../index.html#projects" class="back-link">
+            ← Back to Projects
+        </a>
+
+        <!-- PROJECT HEADER -->
+
+        <div class="project-heading">
+
+            <span class="project-category">
+                ASIC DESIGN · SPRING 2026
+            </span>
+
+            <h1>
+                A Configurable Open-Source ASIC Design Flow
+                Using FreePDK45
+            </h1>
+
+            <p class="project-authors">
+                Arsal Khurram, Eitan Baiwol,
+                <strong>Seung Won You</strong>, Rongbo Hu
+            </p>
+
+            <p class="project-meta">
+                SoCET Design Flow Team · Purdue University
+            </p>
+
+            <div class="tech-tags">
+                <span>FreePDK45</span>
+                <span>Nangate45</span>
+                <span>Cadence Genus</span>
+                <span>Cadence Innovus</span>
+                <span>Synopsys VCS</span>
+                <span>Python</span>
+                <span>Makefile</span>
+            </div>
+
+        </div>
+
+        <!-- PROJECT OVERVIEW -->
+
+        <section class="section">
+
+            <h2>Project Overview &amp; Technical Details</h2>
+
+            <p>
+                This project develops a configurable ASIC design
+                flow combining the open-source FreePDK45 process
+                design kit and Nangate45 standard cell library
+                with commercial EDA tools. A Python wrapper and
+                modular Makefile automate design configuration,
+                tool execution, and report generation to improve
+                reusability and reduce manual configuration.
+            </p>
+
+            <p>
+                The flow was validated using a 32-bit registered
+                adder targeting 1 GHz. RTL simulation, logic
+                synthesis, and physical placement were completed,
+                providing preliminary power, performance,
+                and area (PPA) results.
+            </p>
+
+        </section>
+
+        <!-- KEY HIGHLIGHTS -->
+
+        <section class="section">
+
+            <h2>Key Highlights</h2>
+
+            <ul class="highlight-list">
+
+                <li>
+                    <strong>Configurable ASIC Design Flow:</strong>
+                    Developed an automated RTL-to-placement
+                    framework using FreePDK45 and Nangate45.
+                </li>
+
+                <li>
+                    <strong>Python and Makefile Automation:</strong>
+                    Automated design configuration, top-level
+                    module selection, PDK settings, and
+                    target clock periods.
+                </li>
+
+                <li>
+                    <strong>Cross-Vendor EDA Integration:</strong>
+                    Integrated Synopsys VCS, Cadence Genus,
+                    and Cadence Innovus through automated
+                    configuration and file handoffs.
+                </li>
+
+                <li>
+                    <strong>Logic Synthesis:</strong>
+                    Synthesized a 32-bit registered adder,
+                    meeting the 1 GHz timing target.
+                </li>
+
+                <li>
+                    <strong>Physical Implementation:</strong>
+                    Executed the ASIC implementation flow using
+                    Cadence Innovus, completing physical placement
+                    and evaluating placement-stage timing metrics.
+                </li>
+
+                <li>
+                    <strong>PPA Analysis:</strong>
+                    Evaluated critical path delay, timing slack,
+                    area, and estimated power before routing.
+                </li>
+
+            </ul>
+
+        </section>
+
+        <!-- DESIGN FLOW ARCHITECTURE -->
+
+        <section class="section">
+
+            <h2>Design Flow Architecture</h2>
+
+            <figure class="project-figure">
+
+                <img src="../assets/images/asic.png"
+                     alt="Configurable FreePDK45 ASIC design flow">
+
+                <figcaption>
+                    Automated ASIC design flow using Python,
+                    Makefile, and commercial EDA tools.
+                    Implementation was completed through placement.
+                </figcaption>
+
+            </figure>
+
+            <div class="results-subsection">
+
+                <h3>Flow Automation</h3>
+
+                <p>
+                    The Python wrapper and Makefile enable
+                    design-specific configuration and execution
+                    through a single command.
+                </p>
+
+                <div class="command-block">
+
+                    <code>python3 run_eval.py --design adder --top top_level --pdk ds45 --period 1</code>
+
+                </div>
+
+                <p class="result-note">
+                    Example configuration for the registered adder
+                    using FreePDK45 and a 1 ns target clock period.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- IMPLEMENTATION RESULTS -->
+
+        <section class="section">
+
+            <h2>Implementation Results</h2>
+
+            <div class="results-grid">
+
+                <div class="result-item">
+
+                    <span class="result-label">
+                        Target Clock Frequency
+                    </span>
+
+                    <span class="result-value">1 GHz</span>
+
+                    <p>Logic synthesis timing target</p>
+
+                </div>
+
+                <div class="result-item">
+
+                    <span class="result-label">
+                        Critical Path Delay
+                    </span>
+
+                    <span class="result-value">959 ps</span>
+
+                    <p>Post-synthesis critical path</p>
+
+                </div>
+
+                <div class="result-item">
+
+                    <span class="result-label">
+                        Total Synthesis Area
+                    </span>
+
+                    <span class="result-value">
+                        1,102.844 µm²
+                    </span>
+
+                    <p>Reported cell and net area combined</p>
+
+                </div>
+
+                <div class="result-item">
+
+                    <span class="result-label">
+                        Estimated Total Power
+                    </span>
+
+                    <span class="result-value">
+                        1.082 mW
+                    </span>
+
+                    <p>Post-synthesis power estimate</p>
+
+                </div>
+
+            </div>
+
+            <!-- TIMING ANALYSIS -->
+
+            <div class="results-subsection">
+
+                <h3>Post-Synthesis Timing Analysis</h3>
+
+                <p>
+                    All applied RTL simulation test vectors passed.
+                    Synthesis met the 1 GHz timing target with
+                    a reported slack of +1 ps and a critical
+                    path delay of 959 ps across 43 logic gates.
+                </p>
+
+                <figure class="project-figure asic-timing-figure">
+
+                    <img src="../assets/images/asic_timing.png"
+                         alt="Cumulative critical path delay">
+
+                    <figcaption>
+                        Cumulative delay across the 43 logic
+                        gates of the synthesized critical path.
+                    </figcaption>
+
+                </figure>
+
+            </div>
+
+            <!-- AREA AND POWER ANALYSIS -->
+
+           <!-- AREA AND POWER ANALYSIS -->
+
+<div class="results-subsection">
+
+    <h3>Post-Synthesis Area and Power Analysis</h3>
+
+    <div class="asic-ppa-grid">
+
+        <div class="ppa-panel">
+
+            <h4>Area Breakdown</h4>
+
+            <figure class="project-figure">
+
+                <img src="../assets/images/asic_area.png"
+                     alt="Post-synthesis area breakdown">
+
+            </figure>
+
+        </div>
+
+        <div class="ppa-panel">
+
+            <h4>Power Breakdown</h4>
+
+            <figure class="project-figure">
+
+                <img src="../assets/images/asic_power.png"
+                     alt="Post-synthesis power breakdown">
+
+            </figure>
+
+        </div>
+
+    </div>
+
+    <p class="result-note">
+        All area and power values represent
+        post-synthesis, pre-route estimates.
+    </p>
+
+</div>
+
+           <!-- PHYSICAL IMPLEMENTATION -->
+
+<div class="results-subsection">
+
+    <h3>Physical Implementation Results</h3>
+
+    <div class="table-wrapper">
+
+        <table class="verification-table">
+
+            <thead>
+                <tr>
+                    <th>Implementation Metric</th>
+                    <th>Result</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>Synthesized Cell Count</td>
+                    <td>306</td>
+                </tr>
+
+                <tr>
+                    <td>Placement WNS</td>
+                    <td>+0.375 ns</td>
+                </tr>
+
+                <tr>
+                    <td>Placement TNS</td>
+                    <td>0 ns</td>
+                </tr>
+
+                <tr>
+                    <td>Cell Density</td>
+                    <td>1.9%</td>
+                </tr>
+
+                <tr>
+                    <td>Placement-Stage Routing Overflow</td>
+                    <td>0</td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <p class="result-note">
+        Physical placement was completed using Cadence Innovus.
+        Routing and signoff were not completed.
+    </p>
+
+</div>
+        <!-- LIMITATIONS AND FUTURE WORK -->
+
+        <section class="section">
+
+            <h2>Limitations &amp; Future Work</h2>
+
+            <p>
+                The flow was validated using a single registered
+                adder design with FreePDK45/Nangate45.
+                Clock tree synthesis compatibility issues prevented
+                the completion of routing, GDSII export, and
+                timing and power signoff. Future work includes
+                completing these stages and validating the flow
+                across additional RTL designs and PDKs.
+            </p>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+
+        <span>© 2026 Seung Won You</span>
+
+        <span>Built with HTML &amp; CSS</span>
+
+    </footer>
+
+</body>
+</html>

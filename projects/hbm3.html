@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HBM3 Memory Systems | Seung Won You</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <nav class="navigation">
+            <a href="../index.html" class="logo">Seung Won You</a>
+
+            <div class="nav-links">
+                <a href="../index.html#home">Home</a>
+                <a href="../index.html#projects">Projects</a>
+                <a href="../assets/documents/resume.pdf"
+                   target="_blank">Resume ↗</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container project-detail">
+
+        <a href="../index.html#projects" class="back-link">
+            ← Back to Projects
+        </a>
+
+        <!-- PROJECT HEADER -->
+
+        <div class="project-heading">
+
+            <span class="project-category">
+                MEMORY SYSTEMS · FALL 2026
+            </span>
+
+            <h1>
+                Co-Designing Weight Layout and HBM3 Control
+                for LLM Decode
+            </h1>
+
+            <p class="project-authors">
+                Hyeon Uk Jeong, <strong>Seung Won You</strong>
+            </p>
+
+            <p class="project-meta">
+                Semiconductor Memory Technology (ECE 595)
+                · Purdue University
+            </p>
+
+            <div class="tech-tags">
+                <span>HBM3</span>
+                <span>RTL Design</span>
+                <span>Ramulator 2.1</span>
+                <span>BF16</span>
+                <span>LLM Inference</span>
+                <span>Memory Architecture</span>
+            </div>
+
+        </div>
+
+        <!-- PROJECT OVERVIEW -->
+
+        <section class="section">
+
+            <h2>Project Overview & Technical Details</h2>
+
+            <p>
+                Batch-one large language model (LLM) decoding
+                is often limited by memory bandwidth due to
+                repeated accesses to model weights. This project
+                explores hardware-software co-design of weight
+                representation and HBM3 memory control to reduce
+                memory traffic and improve memory service efficiency.
+            </p>
+
+            <p>
+                The proposed architecture combines software-based
+                lossless BF16 weight packing with hardware-based
+                refresh-aware bank protection. A custom RTL controller
+                integrates address generation, metadata handling,
+                and weight reconstruction. The controller is coupled
+                with an HBM3 timing model to evaluate memory service
+                performance and verify bit-exact weight reconstruction
+                using real LLM checkpoints.
+            </p>
+
+        </section>
+
+        <!-- KEY HIGHLIGHTS -->
+
+        <section class="section">
+
+    <h2>Key Highlights</h2>
+
+    <ul class="highlight-list">
+
+        <li>
+            <strong>HBM3 Model Validation:</strong>
+            Validated HBM3 timing and bandwidth using Ramulator 2.1
+            through a 174-run parameter sweep and a separate
+            streaming test, achieving 51.07 GB/s against
+            a theoretical peak of 51.2 GB/s.
+        </li>
+
+        <li>
+            <strong>Lossless BF16 Weight Packing:</strong>
+            Designed a packing scheme that reduces eligible
+            groups of 64 BF16 weights from 128 bytes to
+            96 bytes using shared exponent ranges and
+            channel-local SRAM metadata.
+        </li>
+
+        <li>
+            <strong>Refresh-Aware Bank Protection:</strong>
+            Used address counters to identify upcoming
+            weight accesses and steer per-bank refresh
+            toward banks outside the anticipated access path.
+        </li>
+
+        <li>
+            <strong>RTL Controller Architecture:</strong>
+            Integrated physical address generation,
+            metadata handling, weight reconstruction,
+            and refresh-aware bank selection into
+            a custom memory controller.
+        </li>
+
+        <li>
+            <strong>Closed-Loop Simulation:</strong>
+            Evaluated the proposed architecture across
+            80 synchronized HBM3 channels and verified
+            bit-exact weight reconstruction against
+            Qwen2.5-3B and Qwen3-0.6B model checkpoints.
+        </li>
+
+    </ul>
+
+</section>
+
+        <!-- SYSTEM ARCHITECTURE -->
+
+       <section class="section">
+
+    <h2>System Architecture</h2>
+
+    <figure class="project-figure">
+
+        <img src="../assets/images/hbm3.png"
+             alt="Proposed HBM3 controller architecture">
+
+        <figcaption>
+            Proposed HBM3 controller architecture with
+            weight reconstruction and refresh-aware
+            bank protection.
+        </figcaption>
+
+    </figure>
+
+</section>
+
+<!-- EXPERIMENTAL RESULTS -->
+
+<section class="section">
+
+    <h2>Experimental Results</h2>
+
+    <div class="results-grid">
+
+        <div class="result-item">
+            <span class="result-label">Qwen2.5-3B</span>
+            <span class="result-value">24.64%</span>
+            <p>Weight transfer reduction</p>
+        </div>
+
+        <div class="result-item">
+            <span class="result-label">Qwen2.5-3B</span>
+            <span class="result-value">18.95%</span>
+            <p>Modeled memory service time reduction</p>
+        </div>
+
+        <div class="result-item">
+            <span class="result-label">Qwen3-0.6B</span>
+            <span class="result-value">24.78%</span>
+            <p>Weight transfer reduction</p>
+        </div>
+
+        <div class="result-item">
+            <span class="result-label">Qwen3-0.6B</span>
+            <span class="result-value">14.85%</span>
+            <p>Modeled memory service time reduction</p>
+        </div>
+
+    </div>
+
+    <p class="result-note">
+        Results are based on simulation across 80
+        synchronized HBM3 channels with a 128-token history,
+        compared with an uncompressed baseline using
+        the same bank protection policy.
+        All returned weight bits matched the original
+        model checkpoints. A narrow controller return
+        port eliminated most of the modeled service time
+        savings, highlighting the importance of
+        return-path bandwidth.
+    </p>
+
+</section>
+
+    </main>
+
+    <footer class="footer">
+        <span>© 2026 Seung Won You</span>
+        <span>Built with HTML & CSS</span>
+    </footer>
+
+</body>
+</html>
